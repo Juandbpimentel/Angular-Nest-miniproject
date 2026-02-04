@@ -1,0 +1,29 @@
+<div class="pt-0.5 pb-0.5 px-4">
+    <h1 class="mb-4 font-bold text-gray-900 text-3xl">Sistema de Gerenciamento de Notas</h1>
+    <div class="mb-4 border p-4 rounded bg-gray-50 flex flex-col">
+        <h2 class="font-bold text-lg mb-2">Adicionar nova nota</h2>
+        <input class="border p-2 w-full mb-2" placeholder="Título" type="text" [(ngModel)]="nova.title" />
+
+        <textarea class="border p-2 w-full mb-2" placeholder="Conteúdo" [(ngModel)]="nova.content"></textarea>
+
+        <input class="bg-green-600 text-white px-4 py-2 rounded mb-2 w-2/6" type="file" (change)="selecionar($event)" />
+
+        <button class="bg-green-600 text-white px-4 py-2 rounded w-2/6" (click)="criar()">
+            Adicionar nota
+        </button>
+    </div>
+
+    <button class="bg-blue-500 text-white px-4 py-2" (click)="carregar()">
+        Carregar notas
+    </button>
+
+    <div class="mt-4" *ngFor="let n of notes">
+        <div class="border p-2 rounded">
+            <h2 class="font-bold">{{n.title}}</h2>
+            <p>{{n.content}}</p>
+            <a *ngIf="n.attachmentId" [href]="bucket_url +'/attachment/' + n.attachmentId" target="_blank">
+                Ver Anexo
+            </a>
+        </div>
+    </div>
+</div>

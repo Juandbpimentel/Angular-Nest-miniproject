@@ -1,0 +1,18 @@
+import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+
+export type ID = string;
+
+@Entity('notes')
+export class Note {
+  @PrimaryGeneratedColumn('uuid')
+  id?: ID;
+
+  @Column()
+  title: string;
+
+  @Column()
+  content: string;
+
+  @Column({ nullable: true })
+  attachmentId?: ID;
+}
