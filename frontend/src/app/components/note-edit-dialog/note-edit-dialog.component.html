@@ -1,0 +1,33 @@
+<h2 mat-dialog-title>Editar nota</h2>
+
+<div mat-dialog-content style="display:flex;flex-direction:column;gap:12px;">
+    <mat-form-field appearance="outline">
+        <mat-label>Título</mat-label>
+        <input matInput [(ngModel)]="title" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Conteúdo</mat-label>
+        <textarea matInput rows="5" [(ngModel)]="content"></textarea>
+    </mat-form-field>
+
+    <div class="file-picker">
+        <!-- input real (invisível) -->
+        <input type="file" #fileInput hidden (change)="selecionar($event)" />
+
+        <!-- botão fake -->
+        <button mat-stroked-button type="button" (click)="fileInput.click()">
+            Selecionar arquivo
+        </button>
+
+        <!-- nome do arquivo -->
+        <span class="file-name">
+            {{ fileName || 'Nenhum arquivo selecionado' }}
+        </span>
+    </div>
+</div>
+
+<div mat-dialog-actions align="end">
+    <button mat-button (click)="cancelar()">Cancelar</button>
+    <button mat-raised-button color="primary" (click)="salvar()">Salvar</button>
+</div>

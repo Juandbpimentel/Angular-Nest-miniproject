@@ -1,0 +1,81 @@
+<div class="page">
+    <div class="container">
+        <h1 class="title">Sistema de Gerenciamento de Notas</h1>
+
+        <!-- FORM CARD -->
+        <mat-card class="form-card">
+            <h2 class="form-title">Nova nota</h2>
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Título</mat-label>
+                <input matInput [(ngModel)]="nova.title" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Conteúdo</mat-label>
+                <textarea matInput rows="4" [(ngModel)]="nova.content"></textarea>
+            </mat-form-field>
+
+            <div class="file-picker">
+                <!-- input real (invisível) -->
+                <input type="file" #fileInput hidden (change)="selecionar($event)" />
+
+                <!-- botão fake -->
+                <button mat-stroked-button type="button" (click)="fileInput.click()">
+                    Selecionar arquivo
+                </button>
+
+                <!-- nome do arquivo -->
+                <span class="file-name">
+                    {{ nomeArquivo || 'Nenhum arquivo selecionado' }}
+                </span>
+            </div>
+
+
+            <div mat-raised-button class="actions">
+                <button mat-raised-button color="primary" (click)="criar()">
+                    Criar nota
+                </button>
+            </div>
+        </mat-card>
+
+        <!-- NOTES LIST -->
+        <div class="notes-list">
+            <ng-container *ngIf="notes$ | async as notes">
+                <mat-card class="note-card" *ngFor="let n of notes">
+                    <div class="note-header">
+                        <h2 class="note-title">{{ n.title }}</h2>
+
+                        <div class="note-actions">
+                            <button mat-icon-button color="primary" (click)="editar(n)">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+
+                            <button mat-icon-button color="warn" (click)="deletar(n.id!)">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="note-content">
+                        {{ n.content }}
+                    </p>
+                    <ng-container *ngIf="n.attachmentId != null">
+
+                        <div class="note-actions">
+
+                            <a mat-stroked-button color="primary" [href]="bucket_url + n.attachmentId" target="_blank"
+                                rel="noopener">
+                                Visualizar anexo
+                            </a>
+                            <button mat-stroked-button color="accent" (click)="removerAnexo(n.id!)">
+                                Remover anexo
+                            </button>
+                        </div>
+                    </ng-container>
+                </mat-card>
+            </ng-container>
+        </div>
+
+
+    </div>
+</div>

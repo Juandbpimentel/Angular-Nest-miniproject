@@ -9,6 +9,7 @@ import {
   UseInterceptors,
   UploadedFile,
   Res,
+  UseGuards,
 } from '@nestjs/common';
 import { NotesService } from './notes.service';
 import { CreateNoteDto } from './dto/create-note.dto';
@@ -16,7 +17,9 @@ import { UpdateNoteDto } from './dto/update-note.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
 import type { ID } from './entities/note.entity';
 import type { Response } from 'express';
+import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 
+@UseGuards(JwtAuthGuard)
 @Controller('notes')
 export class NotesController {
   constructor(private readonly notesService: NotesService) {}
@@ -66,5 +69,14 @@ export class NotesController {
   @Delete(':id')
   remove(@Param('id') id: ID) {
     return this.notesService.remove(id);
+  }
+
+  @Delete(':id/attachment')
+  async removeAttachment(@Param('id') id: ID) {
+    const note = await this.notesService.findOne(id);
+    if (!note) {
+      throw new Error('Note not found');
+    }
+    return this.notesService.removeAttachment(note);
   }
 }

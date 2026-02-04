@@ -9,8 +9,8 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes), provideClientHydration(withEventReplay()),
+    provideRouter(routes),
+    provideClientHydration(withEventReplay()),
     provideHttpClient(),
-    provideHttpClientTesting()
-  ]
+  ],
 };

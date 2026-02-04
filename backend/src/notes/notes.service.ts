@@ -39,6 +39,10 @@ export class NotesService {
     return this.noteRepository.find();
   }
 
+  findOne(id: ID): Promise<Note | null> {
+    return this.noteRepository.findOneBy({ id: id });
+  }
+
   async update(
     id: ID,
     updateNoteDto: UpdateNoteDto,
@@ -52,10 +56,11 @@ export class NotesService {
     }
 
     const updatedNote = Object.assign(OLD_note, updateNoteDto);
+    if (OLD_note.attachmentId) {
+      const OLD_file = await this.s3.getFile(OLD_note.attachmentId);
 
-    const OLD_file = await this.s3.getFile(OLD_note.attachmentId as string);
-    if (OLD_file && file)
-      await this.s3.removeFile(OLD_note.attachmentId as string);
+      if (OLD_file && file) await this.s3.removeFile(OLD_note.attachmentId);
+    }
     if (file) {
       const newAttachmentId = randomUUID().toString();
       await this.s3.uploadFile(newAttachmentId, file);
@@ -83,5 +88,14 @@ export class NotesService {
       await this.s3.removeFile(note.attachmentId);
     }
     return this.noteRepository.delete(id);
+  }
+
+  async removeAttachment(note: Note) {
+    if (!note.attachmentId) {
+      throw new Error('No attachment to remove');
+    }
+    await this.s3.removeFile(note.attachmentId);
+    note.attachmentId = null;
+    return this.noteRepository.save<Note>(note);
   }
 }

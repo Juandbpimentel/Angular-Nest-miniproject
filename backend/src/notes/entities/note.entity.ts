@@ -13,6 +13,6 @@ export class Note {
   @Column()
   content: string;
 
-  @Column({ nullable: true })
-  attachmentId?: ID;
+  @Column({ type: 'text', nullable: true })
+  attachmentId?: string | null;
 }
